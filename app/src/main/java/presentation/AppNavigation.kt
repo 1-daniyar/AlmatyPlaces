@@ -1,7 +1,6 @@
 package com.example.almatyplaces.ui
 
 import androidx.compose.runtime.Composable
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -10,6 +9,7 @@ import androidx.navigation.navArgument
 import com.example.almatyplaces.ui.screens.DetailRoute
 import com.example.almatyplaces.ui.screens.FavoritesRoute
 import com.example.almatyplaces.ui.screens.ListRoute
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun AppNavigation() {
@@ -18,7 +18,7 @@ fun AppNavigation() {
     // Один ViewModel на все экраны: избранное общее.
     // Он создаётся здесь, вне NavHost, поэтому принадлежит Activity
     // и переживает поворот экрана.
-    val viewModel: PlacesViewModel = viewModel()
+    val viewModel: PlacesViewModel = koinViewModel()
 
     NavHost(navController = navController, startDestination = "list") {
         composable("list") {
@@ -43,7 +43,8 @@ fun AppNavigation() {
             FavoritesRoute(
                 viewModel = viewModel,
                 onPlaceClick = { navController.navigate("detail/$it") },
-                onBack = { navController.popBackStack() }
+                onBack = { navController.popBackStack()
+                }
             )
         }
     }

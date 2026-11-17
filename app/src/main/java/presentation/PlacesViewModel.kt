@@ -1,10 +1,11 @@
+// P
 package com.example.almatyplaces.ui
 
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.almatyplaces.data.ALL_CATEGORIES
-import com.example.almatyplaces.data.PlacesRepository
+import com.example.almatyplaces.domain.model.ALL_CATEGORIES
+import com.example.almatyplaces.domain.repository.PlacesRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -13,23 +14,17 @@ import kotlinx.coroutines.launch
 
 private const val TAG = "LifecycleDemo"
 
-// Повар: принимает события от экрана, готовит состояние, переживает поворот экрана.
 class PlacesViewModel(
-    private val repository: PlacesRepository = PlacesRepository()
+    private val repository: PlacesRepository
 ) : ViewModel() {
 
-    // private: менять состояние может только ViewModel
-    private val _uiState = MutableStateFlow(PlacesUiState(categories = repository.categories))
-
-    // public и только для чтения: экран может смотреть, но не менять
+    private val _uiState = MutableStateFlow(PlacesUiState())
     val uiState: StateFlow<PlacesUiState> = _uiState.asStateFlow()
 
     init {
         Log.d(TAG, "ViewModel init (создан)")
         loadPlaces()
     }
-
-    // ---------- События от экрана ----------
 
     fun onSearchChange(query: String) {
         _uiState.update { it.copy(searchQuery = query).withLists() }
@@ -47,38 +42,37 @@ class PlacesViewModel(
         }
     }
 
-    // Повторить загрузку. Выключаем имитацию ошибки, чтобы увидеть успех.
+    // Кнопка Retry
     fun onRetry() {
-        repository.shouldFail = false
         loadPlaces()
     }
-
-    // Кнопка в тулбаре: включаем имитацию ошибки, чтобы показать состояние error.
-    fun onSimulateErrorClick() {
-        repository.shouldFail = true
-        loadPlaces()
-    }
-
-    // ---------- Внутренняя кухня ----------
 
     private fun loadPlaces() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, error = null) }
+            // R2
             try {
                 val loaded = repository.getPlaces()
                 _uiState.update {
-                    it.copy(isLoading = false, placesById = loaded.associateBy { place -> place.id })
-                        .withLists()
+                    it.copy(
+                        isLoading = false,
+                        categories = listOf(ALL_CATEGORIES) + loaded.map { p -> p.category }.distinct(),
+                        placesById = loaded.associateBy { p -> p.id }
+                    ).withLists()
                 }
+                // R3
             } catch (e: Exception) {
+                Log.e(TAG, "Ошибка загрузки", e)
                 _uiState.update {
-                    it.copy(isLoading = false, error = e.message ?: "Неизвестная ошибка")
+                    it.copy(
+                        isLoading = false,
+                        error = "Не удалось загрузить данные. Проверьте интернет."
+                    )
                 }
             }
         }
     }
 
-    // Единственное место, где считаются поиск, фильтр и избранное.
     private fun PlacesUiState.withLists(): PlacesUiState {
         val visible = placesById.values
             .filter { selectedCategory == ALL_CATEGORIES || it.category == selectedCategory }
