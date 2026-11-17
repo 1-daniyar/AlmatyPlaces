@@ -46,3 +46,4 @@ class MainActivity : ComponentActivity() {
         Log.d(TAG, "Activity onDestroy (isChangingConfigurations = $isChangingConfigurations)")
     }
 }
+// git --no-pager log --oneline

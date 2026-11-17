@@ -1,5 +1,6 @@
 package com.example.almatyplaces.ui.screens
 
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -9,7 +10,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -35,6 +35,7 @@ import com.example.almatyplaces.ui.preview.previewErrorState
 import com.example.almatyplaces.ui.preview.previewLoadingState
 import com.example.almatyplaces.ui.theme.AlmatyPlacesTheme
 import com.example.almatyplaces.ui.theme.Spacing
+import presentation.components.NearMeBanner
 
 // ROUTE: единственное место, которое знает про ViewModel.
 // Берёт состояние, отдаёт его экрану и привязывает события к функциям ViewModel.
@@ -52,7 +53,6 @@ fun ListRoute(
         onCategorySelected = viewModel::onCategorySelected,
         onFavoriteClick = viewModel::onFavoriteClick,
         onRetry = viewModel::onRetry,
-        onSimulateErrorClick = viewModel::onSimulateErrorClick,
         onPlaceClick = onPlaceClick,
         onFavoritesClick = onFavoritesClick
     )
@@ -67,7 +67,6 @@ fun ListScreen(
     onCategorySelected: (String) -> Unit,
     onFavoriteClick: (Int) -> Unit,
     onRetry: () -> Unit,
-    onSimulateErrorClick: () -> Unit,
     onPlaceClick: (Int) -> Unit,
     onFavoritesClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -78,11 +77,8 @@ fun ListScreen(
         modifier = modifier,
         topBar = {
             PlaceTopBar(
-                title = "Алматы: места",
+                title = "Алматы: места (${uiState.visiblePlaces.size})",
                 actions = {
-                    IconButton(onClick = onSimulateErrorClick) {
-                        Icon(Icons.Default.BugReport, contentDescription = "Показать ошибку")
-                    }
                     IconButton(onClick = onFavoritesClick) {
                         Icon(Icons.Default.Favorite, contentDescription = "Открыть избранное")
                     }
@@ -91,6 +87,7 @@ fun ListScreen(
         }
     ) { padding ->
         Column(modifier = Modifier.padding(padding)) {
+            NearMeBanner()
             LazyRow(
                 contentPadding = PaddingValues(horizontal = Spacing.m),
                 horizontalArrangement = Arrangement.spacedBy(Spacing.l)
@@ -149,7 +146,6 @@ private fun ListScreenForPreview(uiState: PlacesUiState) {
             onCategorySelected = {},
             onFavoriteClick = {},
             onRetry = {},
-            onSimulateErrorClick = {},
             onPlaceClick = {},
             onFavoritesClick = {}
         )

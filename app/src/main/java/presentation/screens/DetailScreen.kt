@@ -1,6 +1,5 @@
 package com.example.almatyplaces.ui.screens
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -26,10 +25,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil.compose.AsyncImage
 import com.example.almatyplaces.ui.PlacesUiState
 import com.example.almatyplaces.ui.PlacesViewModel
 import com.example.almatyplaces.ui.components.EmptyState
@@ -80,8 +79,8 @@ fun DetailScreen(
                     .verticalScroll(rememberScrollState())
                     .padding(Spacing.m)
             ) {
-                Image(
-                    painter = painterResource(place.imageRes),
+                AsyncImage(
+                    model = place.imageUrl,
                     contentDescription = "Фото: ${place.name}",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier

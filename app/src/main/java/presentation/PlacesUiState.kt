@@ -1,11 +1,13 @@
+// P
 package com.example.almatyplaces.ui
 
-import com.example.almatyplaces.data.ALL_CATEGORIES
-import com.example.almatyplaces.data.Place
+import com.example.almatyplaces.domain.model.ALL_CATEGORIES
+import com.example.almatyplaces.domain.model.Place
 
 // Доска заказов: всё, что нужно экрану, чтобы нарисовать себя.
 // Только val: состояние не меняют, а заменяют новым через copy().
 data class PlacesUiState(
+    val sortByName: Boolean = false,
     val isLoading: Boolean = true,
     val error: String? = null,
     val categories: List<String> = emptyList(),

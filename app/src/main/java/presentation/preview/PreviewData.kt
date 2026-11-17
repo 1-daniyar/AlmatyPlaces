@@ -1,17 +1,16 @@
 package com.example.almatyplaces.ui.preview
 
-import com.example.almatyplaces.R
-import com.example.almatyplaces.data.ALL_CATEGORIES
-import com.example.almatyplaces.data.Place
+import com.example.almatyplaces.domain.model.ALL_CATEGORIES
+import com.example.almatyplaces.domain.model.Place
 import com.example.almatyplaces.ui.PlacesUiState
 
 // Фальшивые данные только для @Preview. ViewModel и Repository здесь не нужны:
 // именно поэтому можно посмотреть любое состояние, не запуская приложение.
 
 val previewPlaces = listOf(
-    Place(1, "Парк Первого Президента", "Парки", 4.8, "Большой городской парк с аллеями и прудами.", R.drawable.park),
-    Place(5, "Центральный государственный музей", "Музеи", 4.7, "Крупнейший музей страны.", R.drawable.museum),
-    Place(8, "Кофейня «Арбат»", "Кафе", 4.3, "Уютная кофейня на пешеходной улице.", R.drawable.cafe)
+    Place(1, "Парк Первого Президента", "Парки", 4.8, "Большой городской парк с аллеями и прудами.", "https://picsum.photos/seed/p1/400/300"),
+    Place(5, "Центральный государственный музей", "Музеи", 4.7, "Крупнейший музей страны.", "https://picsum.photos/seed/p5/400/300"),
+    Place(8, "Кофейня «Арбат»", "Кафе", 4.3, "Уютная кофейня на пешеходной улице.", "https://picsum.photos/seed/p8/400/300")
 )
 
 private val previewCategories = listOf(ALL_CATEGORIES, "Парки", "Кафе", "Музеи", "Бары")
