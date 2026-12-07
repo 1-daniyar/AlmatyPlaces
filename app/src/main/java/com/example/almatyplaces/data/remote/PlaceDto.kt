@@ -1,21 +1,11 @@
 package com.example.almatyplaces.data.remote
 
-import com.example.almatyplaces.domain.model.Place
-
+/** JSON model of the REST API. Every field is nullable because the server data is not trusted. */
 data class PlaceDto(
-    val id: Int,
-    val name: String,
-    val category: String,
-    val rating: Double,
-    val description: String,
-    val imageUrl: String
-)
-
-fun PlaceDto.toPlace() = Place(
-    id = id,
-    name = name,
-    category = category,
-    rating = rating,
-    description = description,
-    imageUrl = imageUrl
+    val id: Int? = null,
+    val name: String? = null,
+    val category: String? = null,
+    val rating: Double? = null,
+    val description: String? = null,
+    val imageUrl: String? = null
 )
