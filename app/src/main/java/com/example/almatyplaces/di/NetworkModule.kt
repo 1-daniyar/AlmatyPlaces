@@ -6,12 +6,14 @@ import org.koin.dsl.module
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
+private const val BASE_URL = "https://6ae970c41a7b15aaa510627d.mockapi.io/"
+
 val networkModule = module {
     single { OkHttpClient.Builder().build() }
     single {
         Retrofit.Builder()
-            .baseUrl("https://6ae970c41a7b15aaa510627d.mockapi.io/")
-            .client(get())                       // Koin подставит OkHttpClient
+            .baseUrl(BASE_URL)
+            .client(get())
             .addConverterFactory(GsonConverterFactory.create())
             .build()
     }
