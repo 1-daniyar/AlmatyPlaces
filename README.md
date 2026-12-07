@@ -14,7 +14,9 @@ Android-приложение на Jetpack Compose: каталог интерес
 | Настройки | ![](screenshots/settings-light.png) | ![](screenshots/settings-dark.png) |
 | Новое место | ![](screenshots/edit-light.png) | — |
 
-Демо-видео основного сценария (2 минуты): _вставьте ссылку_
+Демо-видео основного сценария: [смотреть на Google Drive](https://drive.google.com/file/d/1mWzczzN2gEnSM8N91uezfg-cQazaf7Hf/view?usp=sharing)
+
+Готовый debug APK: [GitHub Release v1.0](https://github.com/1-daniyar/AlmatyPlaces/releases/tag/v1.0)
 
 ## Возможности
 
