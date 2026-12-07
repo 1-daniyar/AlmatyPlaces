@@ -1,6 +1,5 @@
 package com.example.almatyplaces.presentation.edit
 
-import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.almatyplaces.R

@@ -4,7 +4,6 @@ import androidx.compose.ui.unit.dp
 
 /** One spacing scale for the whole app. */
 object Spacing {
-    val xs = 4.dp
     val s = 8.dp
     val m = 16.dp
     val l = 24.dp

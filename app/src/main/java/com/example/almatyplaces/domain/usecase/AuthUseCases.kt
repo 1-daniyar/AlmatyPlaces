@@ -15,8 +15,7 @@ class SignInUseCase(
     suspend operator fun invoke(email: String, password: String): Result<Unit> = suspendRunCatching {
         auth.signIn(email.trim(), password)
         // A push token problem must not break signing in.
-        suspendRunCatching { pushTokens.syncCurrentToken() }
-        Unit
+        suspendRunCatching { pushTokens.syncCurrentToken() }.getOrDefault(Unit)
     }
 }
 
@@ -26,8 +25,7 @@ class SignUpUseCase(
 ) {
     suspend operator fun invoke(email: String, password: String): Result<Unit> = suspendRunCatching {
         auth.signUp(email.trim(), password)
-        suspendRunCatching { pushTokens.syncCurrentToken() }
-        Unit
+        suspendRunCatching { pushTokens.syncCurrentToken() }.getOrDefault(Unit)
     }
 }
 

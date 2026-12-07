@@ -38,8 +38,7 @@ class DeletePlaceUseCase(
     suspend operator fun invoke(id: Int): Result<Unit> = suspendRunCatching {
         places.deletePlace(id)
         // The favorite entry is only a bookmark: failing to remove it must not fail the delete.
-        suspendRunCatching { favorites.remove(id) }
-        Unit
+        suspendRunCatching { favorites.remove(id) }.getOrDefault(Unit)
     }
 }
 
