@@ -1,0 +1,15 @@
+rules_version = '2';
+
+// Owner-only rules: every document lives under users/{uid} and only that user can read or write it.
+// There is no test mode and no public access.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+
+      match /{document=**} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+  }
+}

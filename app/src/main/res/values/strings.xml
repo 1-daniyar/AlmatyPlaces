@@ -1,3 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">AlmatyPlaces</string>
+
+    <!-- Common actions -->
+    <string name="action_back">Назад</string>
+    <string name="action_retry">Повторить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_edit">Изменить</string>
+    <string name="action_add_place">Добавить место</string>
+    <string name="action_open_favorites">Открыть избранное</string>
+    <string name="action_open_settings">Открыть настройки</string>
+    <string name="action_sign_out">Выйти из аккаунта</string>
+
+    <!-- States -->
+    <string name="state_error_title">Что-то пошло не так</string>
+    <string name="state_loading">Загрузка…</string>
+
+    <!-- Place list -->
+    <string name="list_title">Алматы: места (%1$d)</string>
+    <string name="list_search_label">Поиск по названию</string>
+    <string name="list_category_all">Все</string>
+    <string name="list_empty_title">Ничего не найдено</string>
+    <string name="list_empty_message">Попробуйте другой запрос или категорию</string>
+    <string name="list_cached_notice">Нет сети: показаны сохранённые места</string>
+    <string name="list_error_load">Не удалось загрузить данные. Проверьте интернет.</string>
+    <string name="error_places_read">Не удалось прочитать сохранённые места</string>
+
+    <!-- Place card -->
+    <string name="place_photo">Фото: %1$s</string>
+    <string name="place_subtitle">%1$s · ★ %2$.1f</string>
+    <string name="place_visited_badge">Был здесь</string>
+    <string name="favorite_add">В избранное</string>
+    <string name="favorite_remove">Убрать из избранного</string>
+    <string name="favorite_in">В избранном</string>
+
+    <!-- Near me (device feature: location) -->
+    <string name="near_me_action">Узнать мой город</string>
+    <string name="near_me_loading">Определяем…</string>
+    <string name="near_me_result">Вы в городе: %1$s</string>
+    <string name="near_me_rationale">Геолокация нужна только для того, чтобы показать ваш город. Без разрешения эта функция не работает.</string>
+    <string name="near_me_allow">Разрешить</string>
+    <string name="near_me_error_permission">Нет разрешения на геолокацию</string>
+    <string name="near_me_error_unavailable">Не удалось определить местоположение. Включите геолокацию.</string>
+    <string name="near_me_error_city">Город не найден</string>
+    <string name="near_me_error_network">Нет интернета</string>
+    <string name="near_me_error_unknown">Ошибка определения местоположения</string>
+
+    <!-- Favorites -->
+    <string name="favorites_title">Избранное</string>
+    <string name="favorites_empty_title">Пока ничего нет</string>
+    <string name="favorites_empty_message">Нажмите на сердечко у места, чтобы добавить его сюда</string>
+    <string name="error_favorites_load">Не удалось загрузить избранное.</string>
+    <string name="message_favorite_added">Добавлено в избранное</string>
+    <string name="message_favorite_removed">Убрано из избранного</string>
+    <string name="error_favorite_update">Не удалось обновить избранное</string>
+    <string name="error_visited_update">Не удалось обновить отметку</string>
+
+    <!-- Place details -->
+    <string name="detail_default_title">Место</string>
+    <string name="detail_not_found_title">Место не найдено</string>
+    <string name="detail_not_found_message">Возможно, оно было удалено</string>
+    <string name="detail_visited">Был здесь</string>
+    <string name="detail_expand">Показать полностью</string>
+    <string name="detail_collapse">Свернуть</string>
+    <string name="detail_delete_title">Удалить место?</string>
+    <string name="detail_delete_message">Место «%1$s» будет удалено без возможности восстановления.</string>
+    <string name="error_place_read">Не удалось загрузить место.</string>
+    <string name="error_place_delete">Не удалось удалить место</string>
+
+    <!-- Create and edit place -->
+    <string name="edit_title_new">Новое место</string>
+    <string name="edit_title_edit">Редактирование</string>
+    <string name="edit_field_name">Название</string>
+    <string name="edit_field_category">Категория</string>
+    <string name="edit_field_rating">Рейтинг (от 0 до 5)</string>
+    <string name="edit_field_description">Описание</string>
+    <string name="edit_field_image">Ссылка на фото (необязательно)</string>
+    <string name="error_name_required">Введите название</string>
+    <string name="error_category_required">Введите категорию</string>
+    <string name="error_rating_range">Введите число от 0 до 5</string>
+    <string name="error_place_save">Не удалось сохранить место</string>
+
+    <!-- Sign in -->
+    <string name="login_title">Вход</string>
+    <string name="login_subtitle">Войдите, чтобы сохранять избранное в облаке</string>
+    <string name="login_email">Email</string>
+    <string name="login_password">Пароль</string>
+    <string name="login_sign_in">Войти</string>
+    <string name="login_sign_up">Создать аккаунт</string>
+    <string name="error_email_required">Введите email</string>
+    <string name="error_email_invalid">Неверный формат email</string>
+    <string name="error_password_short">Минимум 6 символов</string>
+    <string name="auth_error_weak_password">Пароль слишком простой. Используйте минимум 6 символов.</string>
+    <string name="auth_error_credentials">Неверный email или пароль.</string>
+    <string name="auth_error_email_in_use">Этот email уже зарегистрирован.</string>
+    <string name="auth_error_network">Нет соединения. Попробуйте ещё раз.</string>
+    <string name="auth_error_unknown">Что-то пошло не так. Попробуйте ещё раз.</string>
+
+    <!-- Settings (stored in DataStore) -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_system">Как в системе</string>
+    <string name="settings_theme_light">Светлая</string>
+    <string name="settings_theme_dark">Тёмная</string>
+    <string name="settings_sort_by_name">Сортировать места по названию</string>
+
+    <!-- Push notifications -->
+    <string name="push_channel_name">Уведомления</string>
 </resources>

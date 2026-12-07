@@ -13,3 +13,6 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Firebase config (скачивается из консоли, в репозиторий не коммитится)
+app/google-services.json
