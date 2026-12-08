@@ -160,3 +160,7 @@ com.example.almatyplaces
 | UI-3 тема | `presentation/theme/Theme.kt`, `Type.kt` |
 | UI-10 state hoisting | `…Screen` получают состояние и лямбды |
 | CQ-1…CQ-4 | `domain/util/SuspendRunCatching.kt`, `res/values/strings.xml` |
+
+## Автор
+
+Данияр Оспанов, KBTU, Android Development, осень 2026.
